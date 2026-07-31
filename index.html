@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LS Store | Moda Masculina Premium</title>
+    
+    <!-- Ícones FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+
+    <header class="header">
+        <div class="header-content">
+            <div class="top-tools">
+                <button onclick="showPage('cart')" class="btn-tool">
+                    <i class="fas fa-shopping-cart"></i> Carrinho <span id="cart-count" class="cart-badge-btn">0</span>
+                </button>
+            </div>
+
+            <!-- LOGO GRANDE METÁLICO -->
+            <div class="brand-container" onclick="showPage('home')">
+                <h1 class="brand-title">LS STORE</h1>
+                <p class="brand-subtitle">STREETWEAR & ESSENTIALS</p>
+            </div>
+
+            <!-- MENU DE NAVEGAÇÃO -->
+            <nav>
+                <ul class="nav-links">
+                    <li><a onclick="showPage('home')" id="nav-home" class="active">Início</a></li>
+                    <li><a onclick="showPage('camisetas')" id="nav-camisetas">Camisetas</a></li>
+                    <li><a onclick="showPage('tenis')" id="nav-tenis">Tênis</a></li>
+                    <li><a onclick="showPage('bones')" id="nav-bones">Bonés</a></li>
+                    <li><a onclick="showPage('jaquetas')" id="nav-jaquetas">Jaquetas</a></li>
+                    <li><a onclick="showPage('calcas')" id="nav-calcas">Calças</a></li>
+                    <li><a onclick="showPage('outlet')" id="nav-outlet" class="outlet-badge">OUTLET</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <!-- PÁGINA INICIAL / DESTAQUES -->
+        <div id="page-home" class="page-view active-page">
+            <section class="hero-banner">
+                <h2>NOVA COLEÇÃO STREETWEAR 2026</h2>
+                <p>Estilo urbano minimalista com acabamento premium.</p>
+            </section>
+
+            <section>
+                <div class="section-title">
+                    <h3>🔥 Destaques da Loja</h3>
+                </div>
+                <div class="product-grid" id="featured-grid"></div>
+            </section>
+        </div>
+
+        <!-- SEÇÕES DAS CATEGORIAS -->
+        <div id="page-camisetas" class="page-view">
+            <div class="section-title"><h3>Camisetas Streetwear</h3></div>
+            <div class="product-grid" id="grid-camisetas"></div>
+        </div>
+
+        <div id="page-tenis" class="page-view">
+            <div class="section-title"><h3>Tênis & Sneakerhead</h3></div>
+            <div class="product-grid" id="grid-tenis"></div>
+        </div>
+
+        <div id="page-bones" class="page-view">
+            <div class="section-title"><h3>Bonés & Headwear</h3></div>
+            <div class="product-grid" id="grid-bones"></div>
+        </div>
+
+        <div id="page-jaquetas" class="page-view">
+            <div class="section-title"><h3>Jaquetas & Corta-Ventos</h3></div>
+            <div class="product-grid" id="grid-jaquetas"></div>
+        </div>
+
+        <div id="page-calcas" class="page-view">
+            <div class="section-title"><h3>Calças & Joggers</h3></div>
+            <div class="product-grid" id="grid-calcas"></div>
+        </div>
+
+        <div id="page-outlet" class="page-view">
+            <div class="section-title"><h3 style="color:var(--accent-outlet);">OUTLET - Ofertas Especiais</h3></div>
+            <div class="product-grid" id="grid-outlet"></div>
+        </div>
+
+        <!-- CARRINHO & CHECKOUT -->
+        <div id="page-cart" class="page-view">
+            <div class="section-title">
+                <h3><i class="fas fa-shopping-cart"></i> Meu Carrinho</h3>
+            </div>
+
+            <div class="cart-page-layout">
+                <div class="checkout-box">
+                    <h4 style="margin-bottom:15px;">Itens Selecionados</h4>
+                    <div id="cart-items-list">
+                        <p style="color:var(--text-secondary);">Seu carrinho está vazio.</p>
+                    </div>
+
+                    <div style="font-size:1.3rem; font-weight:bold; margin-top:20px; display:flex; justify-content:space-between; border-top:1px solid var(--border-color); padding-top:15px;">
+                        <span>Total:</span>
+                        <span>R$ <span id="cart-total">0.00</span></span>
+                    </div>
+                </div>
+
+                <div class="checkout-box">
+                    <h4>Finalização de Pedido</h4>
+                    <form id="checkout-form">
+                        <input type="text" id="customer-name" class="input-field" placeholder="Nome Completo *" required>
+                        <input type="text" id="customer-address" class="input-field" placeholder="Endereço de Entrega Completo *" required>
+
+                        <button type="submit" class="btn-checkout-finish">
+                            <i class="fas fa-check-circle"></i> Confirmar Pedido
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="social-links">
+            <a href="https://instagram.com/llsstoreoficial" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+            <a href="#" target="_blank"><i class="fas fa-store"></i> Mercado Livre</a>
+            <a href="#" target="_blank"><i class="fas fa-shopping-bag"></i> Shopee</a>
+            <a href="#" target="_blank"><i class="fab fa-tiktok"></i> TikTok</a>
+        </div>
+        <p class="signature">© 2026 LS STORE - Todos os direitos reservados | <strong>by Renata.A</strong></p>
+    </footer>
+
+    <!-- Script principal carregado como módulo JavaScript para suporte ao Firebase -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
